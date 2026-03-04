@@ -25,7 +25,30 @@ app.MapPost("/api/tasks", (TodoItem newItem) => {
     return Results.Created($"/api/tasks/{newItem.Id}", newItem);
 });
 
+// In-memory users list
+var users = new List<User>();
+
+app.MapPost("/api/users", (User newUser) =>
+{
+	var createdUser = new User
+	(
+		users.Count + 1,
+		newUser.Name,
+		newUser.Email,
+		newUser.Password,
+		DateTime.UtcNow
+	);
+
+	users.Add(createdUser);
+
+	return Results.Created($"/api/users/{createdUser.Id}", createdUser);
+});
+
+app.MapGet("/api/users", () => users);
+
 app.Run();
 
 // Record type for clean data structure
 record TodoItem(int Id, string Title, bool IsCompleted);
+
+record User(int Id, string Name, string Email, string Password, DateTime CreatedAt);

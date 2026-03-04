@@ -1,28 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useState } from "react";
+import Signup from "./Signup";
 
-function App() {
-  const [tasks, setTasks] = useState([]);
+function App()
+{
+	const [page, setPage] = useState("home");
 
-  useEffect(() => {
-    // Fetching data from the .NET backend
-    fetch('http://localhost:5000/api/tasks')
-      .then(res => res.json())
-      .then(data => setTasks(data))
-      .catch(err => console.error("Backend not running?", err));
-  }, []);
+	if (page === "signup")
+	{
+		return <Signup setPage={setPage} />;
+	}
 
-  return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
-      <h1>My Tasks</h1>
-      <ul>
-        {tasks.map(task => (
-          <li key={task.id}>
-            {task.title} {task.isCompleted ? '✅' : '⏳'}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+	return (
+		<div style={{ padding: "20px" }}>
+		<h1>Welcome to the Sample App</h1>
+
+		<ul>
+			<li>
+				<button onClick={() => setPage("home")}>Home</button>
+			</li>
+			<li>
+				<button onClick={() => setPage("signup")}>Sign Up</button>
+			</li>
+		</ul>
+
+		<img
+			src="https://t3.ftcdn.net/jpg/05/23/04/00/240_F_523040057_JYMTxoQGquklUthNLLjspI7ldR1hrFlH.jpg"
+			alt="Sample"
+			style={{ marginTop: "20px" }}
+		/>
+		</div>
+	);
 }
 
 export default App;
